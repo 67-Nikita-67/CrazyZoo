@@ -114,4 +114,16 @@ public class Repository<T> : IRepository<T> where T : Animal
             .ToList();
     }
 
+    public void AddRestored(T item)
+    {
+        if (!items.Contains(item))
+            items.Add(item);
+    }
+
+    public void Clear()
+    {
+        items.Clear();
+        logs.Clear();
+    }
+
 }

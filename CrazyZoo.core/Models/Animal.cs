@@ -10,6 +10,24 @@ public abstract class Animal : INotifyPropertyChanged
     private int _energy;
     private int _happiness;
 
+    public Guid Id { get; private set; } = Guid.NewGuid();
+
+    public void RestoreState(Guid id, int energy, int happiness)
+    {
+        if (id == Guid.Empty)
+            throw new ArgumentException("Invalid animal ID.");
+
+        if (energy < 0 || energy > 100)
+            throw new ArgumentException("Invalid energy.");
+
+        if (happiness < 0 || happiness > 100)
+            throw new ArgumentException("Invalid happiness.");
+
+        Id = id;
+        Energy = energy;
+        Happiness = happiness;
+    }
+
     public event PropertyChangedEventHandler? PropertyChanged;
 
     protected Animal(string name, int energy, int happiness)

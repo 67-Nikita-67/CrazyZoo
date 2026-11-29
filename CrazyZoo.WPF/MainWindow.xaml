@@ -50,7 +50,59 @@
                            Foreground="#CBD5E1"/>
             </StackPanel>
         </Border>
+        <Border DockPanel.Dock="Top"
+        Background="White"
+        CornerRadius="8"
+        Padding="8"
+        Margin="0,0,0,10">
 
+            <WrapPanel>
+
+                <TextBlock Text="Storage:"
+                   VerticalAlignment="Center"
+                   FontWeight="Bold"
+                   Margin="5"/>
+
+                <ComboBox x:Name="StorageFormat"
+                  Width="110"
+                  SelectedIndex="0"
+                  Margin="5">
+
+                    <ComboBoxItem Content="JSON"/>
+                    <ComboBoxItem Content="XML"/>
+                    <ComboBoxItem Content="Database"/>
+
+                </ComboBox>
+
+                <Button Content="Save World"
+                Background="#BBF7D0"
+                Click="SaveWorld_Click"/>
+
+                <Button Content="Load World"
+                Background="#BFDBFE"
+                Click="LoadWorld_Click"/>
+
+                <TextBlock Text="Move to:"
+                   VerticalAlignment="Center"
+                   Margin="15,0,0,0"/>
+
+                <ComboBox x:Name="TargetGroup"
+                  Width="90"
+                  SelectedIndex="0"
+                  Margin="5">
+
+                    <ComboBoxItem Content="Zoo A"/>
+                    <ComboBoxItem Content="Zoo B"/>
+                    <ComboBoxItem Content="Zoo C"/>
+
+                </ComboBox>
+
+                <Button Content="Move Animal"
+                Click="MoveAnimal_Click"/>
+
+            </WrapPanel>
+
+        </Border>
         <TabControl>
 
             <TabItem Header="Zoo World">

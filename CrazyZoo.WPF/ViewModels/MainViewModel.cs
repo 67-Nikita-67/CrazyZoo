@@ -6,10 +6,13 @@ using CrazyZoo.Core.Interfaces;
 using CrazyZoo.Core.Models;
 using CrazyZoo.Core.Repositories;
 using CrazyZoo.WPF.Commands;
+using CrazyZoo.Core.Storage;
+using System.Collections.Generic;
+
 
 namespace CrazyZoo.WPF.ViewModels;
 
-public class MainViewModel : BaseViewModel
+public partial class MainViewModel : BaseViewModel
 {
     private readonly Repository<Animal> _zooA = new();
     private readonly Repository<Animal> _zooB = new();
@@ -111,8 +114,13 @@ public class MainViewModel : BaseViewModel
     public ICommand SortCommand { get; }
     public ICommand GroupCommand { get; }
 
-    public MainViewModel()
+    public MainViewModel(
+        IWorldStorage storage,
+        IEnumerable<IWorldStorage> storages)
     {
+        _storage = storage;
+        _storages = storages.ToDictionary(
+            s => s.GetType().Name);
         SearchCommand = new RelayCommand(_ => SearchAnimals());
         SortCommand = new RelayCommand(_ => SortAnimals());
         GroupCommand = new RelayCommand(_ => GroupAnimals());
