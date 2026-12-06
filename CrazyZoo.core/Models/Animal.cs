@@ -6,7 +6,7 @@ namespace CrazyZoo.Core.Models;
 
 public abstract class Animal : INotifyPropertyChanged
 {
-    private string _name;
+    private AnimalName _name;
     private int _energy;
     private int _happiness;
 
@@ -32,26 +32,23 @@ public abstract class Animal : INotifyPropertyChanged
 
     protected Animal(string name, int energy, int happiness)
     {
-        if (string.IsNullOrWhiteSpace(name) || name.Trim().Length > 20)
-            throw new ArgumentException("Name must contain 1-20 characters.");
-
         if (energy < 0 || energy > 100)
             throw new ArgumentException("Energy must be between 0 and 100.");
 
         if (happiness < 0 || happiness > 100)
             throw new ArgumentException("Happiness must be between 0 and 100.");
 
-        _name = name.Trim();
+        _name = new AnimalName(name);
         _energy = energy;
         _happiness = happiness;
     }
 
     public string Name
     {
-        get => _name;
+        get => _name.Value;
         private set
         {
-            _name = value;
+            _name = new AnimalName(value);
             OnPropertyChanged();
             OnPropertyChanged(nameof(DisplayName));
         }
@@ -98,14 +95,15 @@ public abstract class Animal : INotifyPropertyChanged
 
     public bool Rename(string newName)
     {
-        if (string.IsNullOrWhiteSpace(newName))
+        try
+        {
+            Name = newName;
+            return true;
+        }
+        catch (ArgumentException)
+        {
             return false;
-
-        if (newName.Trim().Length > 20)
-            return false;
-
-        Name = newName.Trim();
-        return true;
+        }
     }
 
     public virtual string Eat()

@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
@@ -22,7 +21,11 @@ public partial class MainViewModel
         {
             "JSON" => _storages["JsonWorldStorage"],
             "XML" => _storages["XmlWorldStorage"],
-            "Database" => _storages["DatabaseWorldStorage"],
+
+            "Database" => _storages.ContainsKey("EfWorldStorage")
+                ? _storages["EfWorldStorage"]
+                : _storages["DatabaseWorldStorage"],
+
             _ => _storage
         };
     }
